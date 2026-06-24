@@ -1,0 +1,53 @@
+# config/servers.yaml
+# Define your server inventory here.
+# mode: simulated (uses psutil locally) | ssh (real remote host)
+
+servers:
+  - id: prod-server-01
+    name: "Production App Server 01"
+    mode: simulated           # Change to 'ssh' for real host
+    environment: production
+    tags: [payments, critical]
+    thresholds:
+      cpu_percent: 80
+      memory_percent: 85
+      disk_percent: 85
+      load_average: 4.0
+    # SSH config (only used when mode: ssh)
+    ssh:
+      host: 192.168.1.10
+      port: 22
+      username: sysadmin
+      key_path: ~/.ssh/id_rsa
+
+  - id: prod-server-02
+    name: "Production DB Server 01"
+    mode: simulated
+    environment: production
+    tags: [database, critical]
+    thresholds:
+      cpu_percent: 75
+      memory_percent: 90
+      disk_percent: 80
+      load_average: 6.0
+    ssh:
+      host: 192.168.1.11
+      port: 22
+      username: sysadmin
+      key_path: ~/.ssh/id_rsa
+
+  - id: uat-server-01
+    name: "UAT Server 01"
+    mode: simulated
+    environment: uat
+    tags: [uat, testing]
+    thresholds:
+      cpu_percent: 90
+      memory_percent: 90
+      disk_percent: 90
+      load_average: 8.0
+    ssh:
+      host: 192.168.1.20
+      port: 22
+      username: sysadmin
+      key_path: ~/.ssh/id_rsa
